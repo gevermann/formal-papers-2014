@@ -101,6 +101,49 @@ def IsMultilinear (P : MvPolynomial (Fin n) R) : Prop := ∀ i, degreeOf i P ≤
 `P` with `∑ i, ∂P/∂x_i = 0`. -/
 def IsHarmonic (P : MvPolynomial (Fin n) R) : Prop := IsMultilinear P ∧ laplacian P = 0
 
+theorem laplacian_def (P : MvPolynomial (Fin n) R) :
+    laplacian P = ∑ i, pderiv i P := by
+  rw [laplacian]
+
+theorem isMultilinear_def (P : MvPolynomial (Fin n) R) :
+    IsMultilinear P ↔ ∀ i, degreeOf i P ≤ 1 := Iff.rfl
+
+theorem isHarmonic_def (P : MvPolynomial (Fin n) R) :
+    IsHarmonic P ↔ IsMultilinear P ∧ laplacian P = 0 := Iff.rfl
+
+theorem laplacian_C (c : R) : laplacian (C c : MvPolynomial (Fin n) R) = 0 := by
+  simp [laplacian]
+
+theorem isMultilinear_zero : IsMultilinear (0 : MvPolynomial (Fin n) R) := fun i ↦ by
+  simp [degreeOf_zero]
+
+theorem isMultilinear_add {P Q : MvPolynomial (Fin n) R}
+    (hP : IsMultilinear P) (hQ : IsMultilinear Q) : IsMultilinear (P + Q) := fun i ↦
+  (degreeOf_add_le i P Q).trans (max_le (hP i) (hQ i))
+
+theorem isMultilinear_smul (c : R) {P : MvPolynomial (Fin n) R}
+    (hP : IsMultilinear P) : IsMultilinear (c • P) := fun i ↦ by
+  rw [smul_eq_C_mul]
+  calc degreeOf i (C c * P) ≤ degreeOf i (C c) + degreeOf i P := degreeOf_mul_le i (C c) P
+    _ = degreeOf i P := by simp [degreeOf_C]
+    _ ≤ 1 := hP i
+
+theorem isHarmonic_zero : IsHarmonic (0 : MvPolynomial (Fin n) R) :=
+  ⟨isMultilinear_zero, by simp [laplacian]⟩
+
+theorem isHarmonic_add {P Q : MvPolynomial (Fin n) R}
+    (hP : IsHarmonic P) (hQ : IsHarmonic Q) : IsHarmonic (P + Q) := by
+  refine ⟨isMultilinear_add hP.1 hQ.1, ?_⟩
+  have : laplacian (P + Q) = laplacian P + laplacian Q := by simp [laplacian, sum_add_distrib]
+  rw [this, hP.2, hQ.2, add_zero]
+
+theorem isHarmonic_smul (c : R) {P : MvPolynomial (Fin n) R}
+    (hP : IsHarmonic P) : IsHarmonic (c • P) := by
+  refine ⟨isMultilinear_smul c hP.1, ?_⟩
+  simp only [laplacian, smul_eq_C_mul, Derivation.leibniz, pderiv_C, smul_eq_mul, mul_zero,
+    add_zero]
+  rw [← Finset.mul_sum, ← laplacian, hP.2, mul_zero]
+
 theorem laplacian_add (P Q : MvPolynomial (Fin n) R) :
     laplacian (P + Q) = laplacian P + laplacian Q := by
   simp [laplacian, sum_add_distrib]

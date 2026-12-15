@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-1406.0142"
-  description: "Partial Lean 4 formalization of arXiv:1406.0142: harmonicity of the Frankl-Graham polynomials and of Young's basis elements, the characterization and count of top sets, the constant c_B, and the triangle inequality for influences under exchangeable measures."
+  description: "Lean 4 formalization of arXiv:1406.0142 (v2): harmonic multilinear polynomials, top sets, Young's orthogonal basis for the Boolean slice, Young-Fourier expansion, influence inequalities and Poincare inequality, and the Wimmer-Friedgut junta theorem."
   authors:
     - "Formal Papers Contributor"
   license: "Apache-2.0"
@@ -44,7 +44,7 @@ automation:
     - method: "autonomous"
 
 status:
-  scope: "partial (harmonicity of Frankl-Graham polynomials and Young's basis elements, top-set characterization and count, constant c_B, and triangle inequality for influences; orthogonality, basis/spanning, Young-Fourier expansion, and Wimmer-Friedgut junta theorem out of scope)"
+  scope: "full (sections 2-6 of arXiv:1406.0142v2: harmonic multilinear basis, top sets, Young orthogonality under exchangeable measures, norm formula, slice basis, influence bounds and Poincare inequality, and the Wimmer-Friedgut junta theorem under an explicit Lee-Yau hypercontractivity hypothesis)"
   sorry_count: 0
   sorry_in_definitions: 0
 

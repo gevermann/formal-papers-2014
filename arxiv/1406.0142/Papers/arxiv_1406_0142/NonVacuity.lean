@@ -79,8 +79,15 @@ theorem isExchangeable_cubeExpectation : IsExchangeable (cubeExpectation n) wher
     positivity
 
 /-- The `k`-slice of the Boolean hypercube: `k`-element subsets of `Fin n` (Definition 4.1). -/
-def slice (n k : ℕ) : Finset (Finset (Fin n)) :=
+@[expose] def slice (n k : ℕ) : Finset (Finset (Fin n)) :=
   (Finset.univ : Finset (Fin n)).powersetCard k
+
+@[simp] theorem mem_slice {n k : ℕ} {S : Finset (Fin n)} :
+    S ∈ slice n k ↔ S.card = k := by
+  simp [slice]
+
+@[simp] theorem card_slice (n k : ℕ) : (slice n k).card = n.choose k := by
+  simp [slice]
 
 /-- The uniform expectation on the `k`-slice of the Boolean hypercube (when `k ≤ n`). -/
 noncomputable def sliceExpectation (n k : ℕ) : MvPolynomial (Fin n) ℝ →ₗ[ℝ] ℝ :=

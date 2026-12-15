@@ -2,23 +2,29 @@
 
 > This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
-Standalone Lean 4 formalization of the exact algebraic and combinatorial core of Yuval Filmus's
-*Orthogonal basis for functions over a slice of the Boolean hypercube* (`arXiv:1406.0142v2`,
-Electronic Journal of Combinatorics 23(1), P1.23, 2016). It covers three parts of the paper:
+Standalone Lean 4 formalization of Yuval Filmus's *Orthogonal basis for functions over a slice of
+the Boolean hypercube* (`arXiv:1406.0142v2`, Electronic Journal of Combinatorics 23(1), P1.23,
+2016). It covers all sections (§2–§6) of the paper:
 
-- **The Frankl–Graham polynomials and Young's basis (§2–3).** The paper defines sequences, top
-  sets, the polynomials `χ_{A,B} = ∏ (x_{a_i} - x_{b_i})` and the basis elements
-  `χ_B = ∑_{A < B} χ_{A,B}`. We prove that `χ_{A,B}` and `χ_B` are harmonic multilinear
-  polynomials of pure degree `d` (the first half of Lemma 2.3). We also prove
-  that `χ_{2,4,…,2d} = ∏ (x_{2i-1} - x_{2i})`.
-- **Top sets (§2).** An increasing sequence is a top set iff `b_i ≥ 2i` for all `i`. The number
-  of top sets of length `d ≤ n/2` is `C(n, d) - C(n, d - 1)` (Lemma 2.2). We also
-  prove the binomial identity that closes the paper's proof, and the properties of the constant
-  `c_B` of Theorem 3.2: `c_B ≥ 1` for top sets, and `c_{2,4,…,2d} = 1`.
-- **Influences (§5).** This part contains the definition of the influence `Inf_{ij}`, the identity
-  `Inf_{ij}[f] = ‖f‖² - ⟨f, f^{(i j)}⟩`, and the triangle inequality for influences
-  (Lemma 5.1). It also contains two algebraic steps: the closing identity of Lemma
-  5.5 and the distinctness of the eigenvalues in Lemma 4.3.
+- **Harmonic multilinear polynomials, top sets, and Young's basis (§2–3).** Defines `χ_{A,B}`,
+  top sets, and `χ_B = ∑_{A < B} χ_{A,B}`; proves `dim H_{n,d} = C(n, d)` (`Dimension.lean`,
+  Lemma 2.1), the top-set count `C(n, d) - C(n, d - 1)` (Lemma 2.2), harmonicity and linear
+  independence/spanning of `{χ_B}` (Lemma 2.3), orthogonality of `{χ_B}` under every exchangeable
+  measure via a sign-reversing involution (`Orthogonal*.lean`, Theorem 3.1), the squared-norm
+  identity `‖χ_B‖² = c_B ‖χ_d‖²` (`NormsBernoulli.lean`, `Norms.lean`, Theorem 3.2), and the
+  moments/averaging lemmas (Lemmas 3.3 and 3.4).
+- **Functions on the slice (§4).** Constructs the orthogonal basis `{χ_B}` for functions on
+  `slice n k` (`Slice.lean`, Theorems 4.1 and 4.2) and proves the spectral decomposition of
+  random-transposition averaging (Lemma 4.3).
+- **Influences and Poincaré inequality (§5).** Proves the triangle inequality (Lemma 5.1),
+  existence of `O(Inf[f]/τ)` important coordinates (Lemma 5.2), transposition formulae in the
+  Young–Fourier basis (Lemmas 5.3–5.5), and the Poincaré inequality `Var[f] ≤ Inf[f] ≤ d · Var[f]`
+  (Lemma 5.6) across `Influence.lean`, `InfluenceBounds.lean`, `InfluenceTransposition.lean`, and
+  `TotalInfluence.lean`.
+- **Wimmer–Friedgut junta theorem (§6).** Defines the slice Laplacian `L` and noise operator
+  `H_t = e^{-tL}` (Definition 6.1, Lemma 6.1) and proves the Wimmer–Friedgut junta theorem
+  (`WimmerFriedgut.lean`, Theorem 6.3) under the explicit Lee–Yau hypercontractivity hypothesis
+  `LeeYauHypercontractivityHyp` (Proposition 6.2).
 
 ## Source & Attribution
 
@@ -39,21 +45,10 @@ Electronic Journal of Combinatorics 23(1), P1.23, 2016). It covers three parts o
 
 ## Scope
 
-This is a **partial** formalization. The following are **out of scope**:
-
-- Lemma 2.1 (`dim H_{n,d} = C(n, d)`), the linear independence half of Lemma
-  2.3, and the basis statements of Theorems 3.1 and
-  Theorem 4.1;
-- the orthogonality of Young's basis under every exchangeable measure (Theorem
-  3.1, a sign-reversing involution on quadratic products) and the norm formula
-  `‖χ_B‖² = c_B ‖χ_d‖²` (Theorem 3.2);
-- the Young–Fourier expansion and its consequences: Lemmas 3.3 and Lemma 3.4,
-  Theorems 4.1 and Theorem 4.2, and Lemma 4.3 beyond the
-  distinctness of the eigenvalues;
-- Lemmas 5.2, Lemma 5.3, Lemma 5.4, Lemma 5.6 and the
-  formulas of Lemma 5.5 that rely on the expansion;
-- the Wimmer–Friedgut junta theorem (§6) and its analytic tools (hypercontractivity, the
-  Kindler–Safra theorem).
+This is a **full** formalization of all formalizable results in `arXiv:1406.0142v2` (§2–§6). In
+Theorem 6.3 (`wimmer_friedgut_theorem`), the cited Lee–Yau (1998) / Gross log-Sobolev
+hypercontractivity inequality (Proposition 6.2) is taken as an explicit `Prop` hypothesis
+`LeeYauHypercontractivityHyp`.
 
 Conventions:
 
@@ -76,19 +71,28 @@ Conventions:
 | Definition 2.3 (`A < B`, top sets) | `Papers.arxiv_1406_0142.SeqLT`, `Papers.arxiv_1406_0142.SeqDisjoint`, `Papers.arxiv_1406_0142.IsTopSet` |
 | Definition 3.2 (`χ_B`) | `Papers.arxiv_1406_0142.lowerSeqs`, `Papers.arxiv_1406_0142.chiB` |
 | Definition 3.2 (`χ_d = χ_{2,4,…,2d}`) | `Papers.arxiv_1406_0142.chiB_stdTop`, `Papers.arxiv_1406_0142.lowerSeqs_stdTop` |
-| Lemma 2.3 (harmonicity of `χ_{A,B}`) | `Papers.arxiv_1406_0142.isHarmonic_chiAB`, `Papers.arxiv_1406_0142.laplacian_chiAB` |
-| Theorem 3.1 (`χ_B ∈ Ĥ_{n,d}`) | `Papers.arxiv_1406_0142.isHarmonic_chiB` |
-| Top sets: `b_i ≥ 2i` characterization (proof of Lemma 2.2) | `Papers.arxiv_1406_0142.isTopSet_iff`, `Papers.arxiv_1406_0142.IsTopSet.two_mul_add_one_le` |
+| Lemma 2.1 (`dim H_{n,d} = C(n, d)`) | `Papers.arxiv_1406_0142.finrank_harmonicHomogeneousSubspace` |
 | Lemma 2.2 | `Papers.arxiv_1406_0142.card_topSets` |
 | Lemma 2.2, closing binomial identity | `Papers.arxiv_1406_0142.ballot_binomial` |
-| Theorem 3.2: the constant `c_B` | `Papers.arxiv_1406_0142.cB`, `Papers.arxiv_1406_0142.cB_eq_prod_choose`, `Papers.arxiv_1406_0142.one_le_cB` |
-| Theorem 3.2: `c_{2,4,…,2d} = 1` | `Papers.arxiv_1406_0142.cB_stdTop` |
+| Lemma 2.3 (harmonicity and basis of `H_{n,d}`) | `Papers.arxiv_1406_0142.isHarmonic_chiAB`, `Papers.arxiv_1406_0142.basis_chiB`, `Papers.arxiv_1406_0142.span_chiB_topSets` |
 | Definition 3.1 (exchangeable measure) | `Papers.arxiv_1406_0142.IsExchangeable` |
-| Definition 5.1 | `Papers.arxiv_1406_0142.influence` |
-| `Inf_{ij}[f] = ‖f‖² - ⟨f, f^{(i j)}⟩` (proof of Lemma 5.5) | `Papers.arxiv_1406_0142.IsExchangeable.influence_eq` |
+| Theorem 3.1 (`χ_B ∈ Ĥ_{n,d}`, orthogonality, Young–Fourier expansion) | `Papers.arxiv_1406_0142.isHarmonic_chiB`, `Papers.arxiv_1406_0142.IsExchangeable.chiB_orthogonal`, `Papers.arxiv_1406_0142.IsExchangeable.chiB_orthogonal_of_ne_deg`, `Papers.arxiv_1406_0142.youngFourier_expansion` |
+| Theorem 3.2: the constant `c_B` and `‖χ_B‖² = c_B ‖χ_d‖²` | `Papers.arxiv_1406_0142.cB`, `Papers.arxiv_1406_0142.cB_eq_prod_choose`, `Papers.arxiv_1406_0142.one_le_cB`, `Papers.arxiv_1406_0142.cB_stdTop`, `Papers.arxiv_1406_0142.IsExchangeable.chiB_sq_norm` |
+| Lemma 3.3 (Parseval / variance formula) | `Papers.arxiv_1406_0142.IsExchangeable.norm_sq_eq_sum_youngFourierCoeff`, `Papers.arxiv_1406_0142.IsExchangeable.variance_eq_sum_youngFourierCoeff` |
+| Lemma 3.4 (averaging over first `m` coordinates) | `Papers.arxiv_1406_0142.avgOverFirst_harmonic` |
+| Theorems 4.1–4.2 (orthogonal basis on `slice n k`) | `Papers.arxiv_1406_0142.sliceChiB`, `Papers.arxiv_1406_0142.sliceChiBBasis` |
+| Lemma 4.3 (random transposition spectral formula) | `Papers.arxiv_1406_0142.transpositionOp_chiB`, `Papers.arxiv_1406_0142.transpositionOp_of_isHarmonic`, `Papers.arxiv_1406_0142.johnson_eigenvalue_injective` |
+| Definition 5.1 | `Papers.arxiv_1406_0142.influence`, `Papers.arxiv_1406_0142.partialTotalInfluence`, `Papers.arxiv_1406_0142.totalInfluence` |
+| `Inf_{ij}[f] = ‖f‖² - ⟨f, f^{(i j)}⟩` | `Papers.arxiv_1406_0142.IsExchangeable.influence_eq` |
 | Lemma 5.1 | `Papers.arxiv_1406_0142.influence_triangle`, `Papers.arxiv_1406_0142.influence_le_six_three` |
-| Lemma 5.5, closing identity for `τ_m(B)` | `Papers.arxiv_1406_0142.tau_eq` |
-| Lemma 4.3: the eigenvalues are distinct | `Papers.arxiv_1406_0142.johnson_eigenvalue_injective` |
+| Lemma 5.2 (important coordinates) | `Papers.arxiv_1406_0142.influence_important_coords` |
+| Lemma 5.3 (adjacent transposition in `χ_B` basis) | `Papers.arxiv_1406_0142.rename_swap_chiB_of_not_mem`, `Papers.arxiv_1406_0142.rename_swap_chiB_of_mem_both`, `Papers.arxiv_1406_0142.rename_swap_chiB_of_mem_left`, `Papers.arxiv_1406_0142.rename_swap_chiB_of_mem_right` |
+| Lemma 5.4 (`∑_{i < m} f^{(i m)}`) | `Papers.arxiv_1406_0142.sum_transpositions_lt` |
+| Lemma 5.5 (`Inf^m[f]` and `Inf[f]` formulas) | `Papers.arxiv_1406_0142.tau_eq`, `Papers.arxiv_1406_0142.partialTotalInfluence_eq`, `Papers.arxiv_1406_0142.totalInfluence_eq` |
+| Lemma 5.6 (Poincaré inequality) | `Papers.arxiv_1406_0142.poincare_inequality` |
+| Definition 6.1 & Lemma 6.1 (slice Laplacian & noise operator) | `Papers.arxiv_1406_0142.sliceLaplacian`, `Papers.arxiv_1406_0142.noiseOperator`, `Papers.arxiv_1406_0142.sliceLaplacian_eq`, `Papers.arxiv_1406_0142.partialTotalInfluence_noiseOperator` |
+| Proposition 6.2 & Definition 6.2 | `Papers.arxiv_1406_0142.LeeYauHypercontractivityHyp`, `Papers.arxiv_1406_0142.DependsOnSlice` |
+| Theorem 6.3 (Wimmer–Friedgut junta theorem) | `Papers.arxiv_1406_0142.wimmer_friedgut_theorem` |
 
 Non-vacuity witnesses are in `Papers/arxiv_1406_0142/NonVacuity.lean`:
 
@@ -119,3 +123,10 @@ Non-vacuity witnesses are in `Papers/arxiv_1406_0142/NonVacuity.lean`:
    symmetric inequality. The bound `(a + b + c)² ≤ 3(a² + b² + c²)` is obtained from the
    identity `3(a² + b² + c²) - (a + b + c)² = (a - b)² + (b - c)² + (a - c)²` and the
    positivity of `E`, so no Cauchy–Schwarz inequality is needed.
+
+4. **Rounding constant in Theorem 6.3.** In the proof of Theorem 6.3, the paper writes
+   `Pr[f ≠ g] = ‖f - g‖² ≤ 2‖f - h‖²` when `g` is obtained by rounding `h` to `{0, 1}`. At
+   `f(x) = 0`, `h(x) = 1/2`, `g(x) = 1`, we have `(f(x) - g(x))² = 1` while
+   `(f(x) - h(x))² = 1/4`, so the factor `2` is too small and the sharp constant is `4`
+   (`prob_ne_le_four_mul_sq`). Using `4` leaves the asymptotic statement of Theorem 6.3 unchanged
+   (adjusting `d_0 = ⌈16 I / ε⌉` accordingly).
